@@ -3,12 +3,16 @@ import { Link, useLocation, useNavigate } from "react-router";
 import Toast from "react-bootstrap/Toast";
 import ToastContainer from "react-bootstrap/ToastContainer";
 import useFetchData from "./useFetchData";
-import TaskTable from "./TaskTable";
+import FilterableTaskTable from "./FilterableTaskTable";
 import DeleteTaskModal from "./DeleteTaskModal";
+import { statusLabel } from "../utils/status";
 
 // Based on ShowData from Labs 5 and 6
 const ShowTasks = ({ token, user, onUnauthorised }) => {
-  const { status, tasks, fetchData } = useFetchData(token, onUnauthorised);
+  const { status, tasks, fetchData, replaceTask } = useFetchData(
+    token,
+    onUnauthorised,
+  );
 
   // The task form sends a message here after saving (Lab 6 Toast).
   // Deleting a task also shows a message, so it's kept in state.
@@ -28,6 +32,56 @@ const ShowTasks = ({ token, user, onUnauthorised }) => {
     setMessage(`"${title}" deleted.`);
     setShowMessage(true);
     fetchData(); // reload the list from the server
+  };
+
+  // The id of the task whose status is being saved, so its dropdown can be
+  // disabled until the server answers
+  const [updatingId, setUpdatingId] = useState(null);
+
+  // Lab 4 pattern: the parent owns the handler and passes it down as a prop.
+  // The request itself follows Lab 6 (fetch with a method, headers and body).
+  /**
+   * @param {{ _id: string, title: string }} task
+   * @param {string} newStatus
+   */
+  const changeStatus = (task, newStatus) => {
+    setUpdatingId(task._id);
+
+    fetch(
+      `http://localhost:3000/api/tasks/${encodeURIComponent(task._id)}/status`,
+      {
+        method: "PATCH",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+          Authorization: token,
+        },
+        body: JSON.stringify({ status: newStatus }),
+      },
+    )
+      .then((response) => {
+        if (response.status === 401) {
+          onUnauthorised();
+          throw new Error("Session expired");
+        }
+        return response.json();
+      })
+      .then((incomingData) => {
+        setUpdatingId(null);
+        if (incomingData.error !== undefined) {
+          setMessage(`Couldn't update "${task.title}". Please try again.`);
+        } else {
+          replaceTask(incomingData); // the server sends back the updated task
+          setMessage(`"${task.title}" marked as ${statusLabel(newStatus)}.`);
+        }
+        setShowMessage(true);
+      })
+      .catch((/** @type {unknown} */ err) => {
+        console.error(err);
+        setUpdatingId(null);
+        setMessage("Can't reach the server. Check that it's running.");
+        setShowMessage(true);
+      });
   };
 
   const closeMessage = () => {
@@ -75,7 +129,12 @@ const ShowTasks = ({ token, user, onUnauthorised }) => {
       )}
 
       {status === "fetched" && tasks.length > 0 && (
-        <TaskTable tasks={tasks} onDelete={setTaskToDelete} />
+        <FilterableTaskTable
+          tasks={tasks}
+          onDelete={setTaskToDelete}
+          onStatusChange={changeStatus}
+          updatingId={updatingId}
+        />
       )}
 
       <DeleteTaskModal
@@ -88,7 +147,13 @@ const ShowTasks = ({ token, user, onUnauthorised }) => {
         onUnauthorised={onUnauthorised}
       />
 
-      <ToastContainer position="bottom-end" className="p-3">
+      {/* "fixed" pins it to the corner of the screen, not the page, so it
+          never sits on top of the task list */}
+      <ToastContainer
+        position="bottom-end"
+        containerPosition="fixed"
+        className="p-3"
+      >
         <Toast onClose={closeMessage} show={showMessage} delay={3000} autohide>
           <Toast.Header>
             <strong className="me-auto">Study Planner</strong>

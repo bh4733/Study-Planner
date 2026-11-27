@@ -4,10 +4,11 @@ import TaskItem from "./TaskItem";
 import ModuleRow from "./ModuleRow";
 import { formatDate } from "../utils/dates";
 import { priorityColour } from "../utils/priority";
+import { statusLabel, statusColour } from "../utils/status";
 
 // Based on MenuTable from Lab 2: sort by module, push a heading row each
 // time the module changes, then one Accordion item per task
-const TaskTable = ({ tasks, onDelete }) => {
+const TaskTable = ({ tasks, onDelete, onStatusChange, updatingId }) => {
   const rows = [];
   let lastModule = null;
 
@@ -30,13 +31,24 @@ const TaskTable = ({ tasks, onDelete }) => {
             <Badge bg={priorityColour[task.priority] ?? "secondary"}>
               {task.priority} priority
             </Badge>
+            <Badge
+              bg={statusColour[task.status] ?? "light"}
+              text={task.status === "not-started" ? "dark" : undefined}
+            >
+              {statusLabel(task.status)}
+            </Badge>
             <small className="text-muted ms-md-auto">
               Due {formatDate(task.deadline)}
             </small>
           </div>
         </Accordion.Header>
         <Accordion.Body>
-          <TaskItem task={task} onDelete={onDelete} />
+          <TaskItem
+            task={task}
+            onDelete={onDelete}
+            onStatusChange={onStatusChange}
+            isUpdating={updatingId === task._id}
+          />
         </Accordion.Body>
       </Accordion.Item>,
     );

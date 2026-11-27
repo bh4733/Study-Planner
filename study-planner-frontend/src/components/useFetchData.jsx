@@ -42,7 +42,15 @@ const useFetchData = (token, onUnauthorised) => {
     fetchData();
   }, [fetchData]);
 
-  return { status, tasks, fetchData };
+  // Swap one updated task into the list without fetching everything again.
+  // map() builds a new array (Lab 1), so React sees the change and re-renders.
+  const replaceTask = useCallback((updated) => {
+    setTasks((current) =>
+      current.map((task) => (task._id === updated._id ? updated : task)),
+    );
+  }, []);
+
+  return { status, tasks, fetchData, replaceTask };
 };
 
 export default useFetchData;
