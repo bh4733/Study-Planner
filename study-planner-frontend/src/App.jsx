@@ -1,35 +1,61 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
-import {
-  ProtectedRoute,
-  PublicOnlyRoute,
-} from "./components/routing/RouteGuards";
-import AppLayout from "./components/layout/applayout";
-import Login from "./pages/Login";
-import Register from "./pages/Register";
-import Dashboard from "./pages/Dashboard";
+import { BrowserRouter, Routes, Route } from "react-router";
+import Navigation from "./components/Navigation";
+import Dashboard from "./components/Dashboard";
+import Register from "./components/Register";
+import NoPage from "./components/NoPage";
+import NewTask from "./components/NewTask";
+import EditTask from "./components/EditTask";
+import useToken from "./components/useToken";
 
-// ✅ Main App Component
-const App = () => {
+// App holds the token (Lab 7 useToken) and passes it down as props,
+// so the navigation bar and the dashboard always agree on who is logged in
+function App() {
+  const { token, user, setToken, clearToken } = useToken();
+
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<PublicOnlyRoute />}>
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
+        <Route
+          path="/"
+          element={<Navigation user={user} onLogout={clearToken} />}
+        >
+          <Route
+            path="/"
+            element={
+              <Dashboard
+                token={token}
+                user={user}
+                setToken={setToken}
+                clearToken={clearToken}
+              />
+            }
+          />
+          <Route
+            path="tasks/new"
+            element={
+              <NewTask
+                token={token}
+                setToken={setToken}
+                clearToken={clearToken}
+              />
+            }
+          />
+          <Route
+            path="tasks/:id/edit"
+            element={
+              <EditTask
+                token={token}
+                setToken={setToken}
+                clearToken={clearToken}
+              />
+            }
+          />
+          <Route path="register" element={<Register />} />
+          <Route path="*" element={<NoPage />} />
         </Route>
-
-        <Route element={<ProtectedRoute />}>
-          <Route element={<AppLayout />}>
-            <Route path="/dashboard" element={<Dashboard />} />
-            {/* /tasks/new, /tasks/:id/edit, /calendar go here next */}
-          </Route>
-        </Route>
-
-        {/* "/" and unknown URLs go to the dashboard, which redirects to login if needed */}
-        <Route path="*" element={<Navigate to="/dashboard" replace />} />
       </Routes>
     </BrowserRouter>
   );
-};
+}
 
 export default App;
