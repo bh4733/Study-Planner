@@ -5,6 +5,7 @@ import Register from "./components/Register";
 import NoPage from "./components/NoPage";
 import NewTask from "./components/NewTask";
 import EditTask from "./components/EditTask";
+import CalendarPage from "./components/CalendarPage";
 import useToken from "./components/useToken";
 
 // App holds the token (Lab 7 useToken) and passes it down as props,
@@ -44,6 +45,16 @@ function App() {
             path="tasks/:id/edit"
             element={
               <EditTask
+                token={token}
+                setToken={setToken}
+                clearToken={clearToken}
+              />
+            }
+          />
+          <Route
+            path="calendar"
+            element={
+              <CalendarPage
                 token={token}
                 setToken={setToken}
                 clearToken={clearToken}

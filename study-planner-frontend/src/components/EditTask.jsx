@@ -1,5 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
-import { useNavigate, useParams, Link } from "react-router";
+import { useLocation, useNavigate, useParams, Link } from "react-router";
 import Login from "./Login";
 import TaskForm from "./TaskForm";
 
@@ -15,6 +15,12 @@ export default function EditTask({ token, setToken, clearToken }) {
 function EditTaskForm({ token, clearToken }) {
   const { id } = useParams(); // the :id part of the URL
   const navigate = useNavigate();
+  const location = useLocation();
+  // Go back to the calendar if that's where the user came from, otherwise
+  // the list. Only these two are allowed, so the state can't send the user
+  // somewhere unexpected.
+  const returnTo =
+    location.state?.returnTo === "/calendar" ? "/calendar" : "/";
   const [status, setStatus] = useState("idle");
   const [task, setTask] = useState(null);
 
@@ -97,10 +103,12 @@ function EditTaskForm({ token, clearToken }) {
         task={task}
         onUnauthorised={clearToken}
         onSaved={(saved) => {
-          void navigate("/", { state: { message: `"${saved.title}" saved.` } });
+          void navigate(returnTo, {
+            state: { message: `"${saved.title}" saved.` },
+          });
         }}
         onCancel={() => {
-          void navigate("/");
+          void navigate(returnTo);
         }}
       />
     </div>

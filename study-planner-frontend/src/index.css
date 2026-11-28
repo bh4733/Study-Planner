@@ -12,3 +12,81 @@
 .task-form-page {
   max-width: 720px;
 }
+
+/* ---- Calendar ---- */
+
+.calendar-table {
+  table-layout: fixed; /* every day column the same width */
+}
+
+.calendar-day {
+  height: 7rem;
+  vertical-align: top;
+  padding: 0.35rem !important;
+}
+
+.calendar-day.is-other-month {
+  background-color: var(--bs-tertiary-bg);
+  color: var(--bs-secondary-color);
+}
+
+.calendar-day-number {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.calendar-day.is-today {
+  background-color: var(--bs-primary-bg-subtle);
+}
+
+.calendar-day.is-today .calendar-day-number {
+  color: var(--bs-primary);
+}
+
+.calendar-task {
+  display: block;
+  margin-bottom: 0.2rem;
+  padding: 0.1rem 0.4rem;
+  border-left: 4px solid var(--bs-secondary);
+  border-radius: 0.25rem;
+  background-color: var(--bs-secondary-bg);
+  color: var(--bs-body-color);
+  font-size: 0.8rem;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.calendar-task:hover,
+.calendar-task:focus-visible {
+  background-color: var(--bs-primary-bg-subtle);
+}
+
+.calendar-priority-high {
+  border-left-color: var(--bs-danger);
+}
+
+.calendar-priority-medium {
+  border-left-color: var(--bs-warning);
+}
+
+.calendar-priority-low {
+  border-left-color: var(--bs-secondary);
+}
+
+.calendar-task.is-completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.calendar-task.is-overdue {
+  background-color: var(--bs-danger-bg-subtle);
+}
+
+.calendar-list .calendar-task {
+  font-size: 0.95rem;
+  padding: 0.4rem 0.6rem;
+  white-space: normal;
+}

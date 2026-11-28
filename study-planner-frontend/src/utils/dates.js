@@ -16,12 +16,16 @@ export const formatDate = (value) => {
     : "No deadline";
 };
 
-export const todayISO = () => {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${String(now.getFullYear())}-${month}-${day}`;
+// Turns a Date into "YYYY-MM-DD" using local time, the same format the
+// server stores deadlines in
+/** @param {Date} date */
+export const toISODate = (date) => {
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${String(date.getFullYear())}-${month}-${day}`;
 };
+
+export const todayISO = () => toISODate(new Date());
 
 export const formatDateForInput = (value) =>
   typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : "";

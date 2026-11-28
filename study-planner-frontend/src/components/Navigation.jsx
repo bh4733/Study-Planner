@@ -21,6 +21,11 @@ const Navigation = ({ user, onLogout }) => {
                 Home
               </Nav.Link>
               {user !== undefined && (
+                <Nav.Link as={Link} to="/calendar">
+                  Calendar
+                </Nav.Link>
+              )}
+              {user !== undefined && (
                 <Nav.Link as={Link} to="/tasks/new">
                   Add task
                 </Nav.Link>
