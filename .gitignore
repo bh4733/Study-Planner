@@ -1,1 +1,5 @@
 node_modules
+
+# Database files are created by `npm install` (or `npm run seed`), so each
+# copy of the project starts with fresh sample data
+server/db/*.db

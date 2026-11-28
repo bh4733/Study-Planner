@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node app.js",
     "dev": "node --watch app.js",
-    "seed": "node db/seed.js"
+    "seed": "node db/seed.js",
+    "seed:if-empty": "node db/seed-if-empty.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",

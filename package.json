@@ -2,7 +2,7 @@
   "name": "study-planner",
   "private": true,
   "scripts": {
-    "postinstall": "npm install --prefix server && npm install --prefix study-planner-frontend",
+    "postinstall": "npm install --prefix server && npm install --prefix study-planner-frontend && npm run seed:if-empty --prefix server",
     "dev": "concurrently -n api,web -c blue,magenta \"npm run dev --prefix server\" \"npm run dev --prefix study-planner-frontend\"",
     "start": "concurrently -n api,web -c blue,magenta \"npm start --prefix server\" \"npm run dev --prefix study-planner-frontend\"",
     "seed": "npm run seed --prefix server"

@@ -15,14 +15,13 @@ Ports **3000** (API) and **5173** (front end) need to be free.
 From the project's root folder:
 
 ```bash
-npm install      # installs the root, server and front-end packages
-npm run seed     # creates the test accounts and sample tasks
+npm install      # installs everything and creates the sample data
 npm run dev      # starts the API and the front end together
 ```
 
 Then open **http://localhost:5173** in your browser.
 
-`npm install` only needs to be run once. Its `postinstall` step installs the packages in `server/` and `study-planner-frontend/` as well, so no other setup is needed.
+`npm install` only needs to be run once. Its `postinstall` step installs the packages in `server/` and `study-planner-frontend/` as well. If the database is empty, it also adds the test accounts and sample tasks below, so no other setup is needed. An existing database is left alone, so reinstalling won't delete your tasks.
 
 ### Test accounts
 
@@ -41,7 +40,7 @@ Run these from the project root.
 | --- | --- |
 | `npm run dev` | Starts the API (restarts on file changes) and the Vite dev server |
 | `npm start` | Starts the API without file watching, plus the Vite dev server |
-| `npm run seed` | Resets the sample data: deletes **all** tasks, then adds the sample tasks. Existing user accounts are kept |
+| `npm run seed` | Resets the sample data: deletes **all** tasks, then adds the sample tasks and creates the test accounts if they're missing. Other user accounts are kept |
 
 Run these from the `study-planner-frontend/` folder.
 
@@ -106,7 +105,7 @@ The API reads two optional environment variables:
 - `PORT`: the API port (default `3000`). The front end expects the API at `http://localhost:3000`, so change both if you change this.
 - `JWT_SECRET`: the key used to sign login tokens. A development default is built in. Set your own value for anything beyond local testing.
 
-Data is stored in NeDB files in `server/db/` (`users.db` and `tasks.db`), so no separate database server is needed.
+Data is stored in NeDB files in `server/db/` (`users.db` and `tasks.db`), so no separate database server is needed. These files aren't stored in git: `npm install` creates them on each machine.
 
 ## Troubleshooting
 
