@@ -4,6 +4,7 @@ import Toast from "react-bootstrap/Toast";
 import ToastContainer from "react-bootstrap/ToastContainer";
 import useFetchData from "./useFetchData";
 import FilterableTaskTable from "./FilterableTaskTable";
+import WorkloadSummary from "./WorkloadSummary";
 import DeleteTaskModal from "./DeleteTaskModal";
 import { statusLabel } from "../utils/status";
 
@@ -126,6 +127,10 @@ const ShowTasks = ({ token, user, onUnauthorised }) => {
             Add a task
           </Link>
         </div>
+      )}
+
+      {status === "fetched" && tasks.length > 0 && (
+        <WorkloadSummary tasks={tasks} />
       )}
 
       {status === "fetched" && tasks.length > 0 && (

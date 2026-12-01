@@ -56,6 +56,7 @@ Run these from the `study-planner-frontend/` folder.
 - **Tasks:** create, edit and delete tasks with a title, module, description, deadline, priority, status and estimated hours. Deleting asks for confirmation first.
 - **Status:** mark a task as *not started*, *underway* or *completed* straight from the list.
 - **List view:** tasks are grouped by module and ordered by deadline. Badges show priority and status, and overdue tasks are highlighted.
+- **Workload summary:** at the top of the task list, cards show the estimated hours left on unfinished tasks, how many are due in the next 7 days and how many are overdue. A "Progress by module" section shows each module's percentage of tasks completed and its hours left.
 - **Calendar view:** a month grid showing each task on its deadline, with previous, next and today buttons, and an option to hide completed tasks. Clicking a task opens it for editing. On phones the month is shown as a day-by-day list.
 - **Search:** searches the title, description and module of each task.
 - **Filters:** by module, by status (including "not completed"), and by deadline (overdue, due today, next 7 days, next 30 days).
