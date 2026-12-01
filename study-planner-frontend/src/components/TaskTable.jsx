@@ -6,21 +6,23 @@ import { formatDate } from "../utils/dates";
 import { priorityColour } from "../utils/priority";
 import { statusLabel, statusColour } from "../utils/status";
 
-// Based on MenuTable from Lab 2: sort by module, push a heading row each
-// time the module changes, then one Accordion item per task
-const TaskTable = ({ tasks, onDelete, onStatusChange, updatingId }) => {
+// Based on MenuTable from Lab 2: one Accordion item per task, with a heading
+// row pushed each time the module changes. The tasks arrive already sorted
+// by FilterableTaskTable; headings are only added when they're sorted by
+// module, because with any other order the same module would appear in
+// several places.
+const TaskTable = ({
+  tasks,
+  groupByModule = true,
+  onDelete,
+  onStatusChange,
+  updatingId,
+}) => {
   const rows = [];
   let lastModule = null;
 
-  // Copy before sorting: sort() changes the array in place, and tasks
-  // belongs to the parent. The server already sends tasks in deadline
-  // order, and sort() keeps that order within each module.
-  const sortedTasks = [...tasks].sort((a, b) =>
-    a.module.localeCompare(b.module),
-  );
-
-  sortedTasks.forEach((task) => {
-    if (task.module !== lastModule) {
+  tasks.forEach((task) => {
+    if (groupByModule && task.module !== lastModule) {
       rows.push(<ModuleRow module={task.module} key={`module-${String(task.module)}`} />);
     }
     rows.push(

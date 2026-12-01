@@ -2,6 +2,7 @@ import { useState } from "react";
 import SearchBar from "./SearchBar";
 import TaskTable from "./TaskTable";
 import { daysUntil } from "../utils/dates";
+import { sortOptions, sortTasks } from "../utils/sort";
 
 // Does this task's deadline fall in the chosen range?
 const matchesDeadline = (task, deadlineFilter) => {
@@ -35,6 +36,7 @@ const FilterableTaskTable = ({
   const [moduleFilter, setModuleFilter] = useState("all");
   const [statusFilter, setStatusFilter] = useState("all");
   const [deadlineFilter, setDeadlineFilter] = useState("all");
+  const [sortBy, setSortBy] = useState("module");
 
   // One entry per module for the Module dropdown: map() picks out each
   // task's module, a Set removes duplicates, and spread turns it back into
@@ -67,6 +69,9 @@ const FilterableTaskTable = ({
     );
   });
 
+  // Filter first, then sort what's left
+  const sortedTasks = sortTasks(filteredTasks, sortBy);
+
   const clearFilters = () => {
     setFilterText("");
     setModuleFilter("all");
@@ -89,14 +94,40 @@ const FilterableTaskTable = ({
         onClear={clearFilters}
       />
 
-      {/* aria-live makes screen readers announce the new count as filters change */}
-      <p className="text-muted small" aria-live="polite">
-        Showing {filteredTasks.length} of {tasks.length} tasks
-      </p>
+      <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+        {/* aria-live makes screen readers announce the new count as filters change */}
+        <p className="text-muted small mb-0" aria-live="polite">
+          Showing {filteredTasks.length} of {tasks.length} tasks
+        </p>
+
+        {/* Controlled select (Lab 3), like the filters. Sorting is kept
+            apart from the filters because it changes the order, not which
+            tasks are shown, so "Clear filters" leaves it as it is. */}
+        <div className="d-flex align-items-center gap-2">
+          <label htmlFor="sort-by" className="small text-muted text-nowrap">
+            Sort by
+          </label>
+          <select
+            id="sort-by"
+            className="form-select form-select-sm w-auto"
+            value={sortBy}
+            onChange={(e) => {
+              setSortBy(e.target.value);
+            }}
+          >
+            {sortOptions.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
 
       {filteredTasks.length > 0 ? (
         <TaskTable
-          tasks={filteredTasks}
+          tasks={sortedTasks}
+          groupByModule={sortBy === "module"}
           onDelete={onDelete}
           onStatusChange={onStatusChange}
           updatingId={updatingId}

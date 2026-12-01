@@ -100,8 +100,8 @@ const ShowTasks = ({ token, user, onUnauthorised }) => {
         </Link>
       </div>
       <p className="text-muted mt-2">
-        Here&apos;s everything on your plate, grouped by module with the soonest
-        deadline first.
+        Here&apos;s everything on your plate. Use the filters and sort options
+        to focus on what&apos;s next.
       </p>
 
       {status === "idle" && <p>Loading your tasks…</p>}
